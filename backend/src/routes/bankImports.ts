@@ -307,7 +307,9 @@ bankImportsRouter.get(
       where: { bankImportId: id },
       orderBy: { id: "asc" }
     });
-    const txnIds = lines.map((l) => l.matchedTransactionId).filter((v): v is number => !!v);
+    const txnIds = lines
+      .map((l: { matchedTransactionId: number | null }) => l.matchedTransactionId)
+      .filter((v: number | null): v is number => v !== null);
 
     const transactions = await prisma.transaction.findMany({
       where: { id: { in: txnIds } },
